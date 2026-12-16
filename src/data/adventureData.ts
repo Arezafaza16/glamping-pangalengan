@@ -24,7 +24,7 @@ export const PACKAGES_DATA: PackageItem[] = [
     priceFormatted: "Rp 195.000",
     activities: "Rafting + Makan",
     tagline: "Sensasi arung jeram Sungai Palayangan yang memacu adrenalin dilengkapi santap kuliner khas.",
-    imageUrl: "/images/gallery5.jpeg",
+    imageUrl: "/images/gallery5.webp",
     includes: [
       "Rafting Sungai Palayangan (4,5 km)",
       "Pemandu / River Guide Bersertifikat",
@@ -45,7 +45,7 @@ export const PACKAGES_DATA: PackageItem[] = [
     priceFormatted: "Rp 285.000",
     activities: "Rafting + Paintball + Makan",
     tagline: "Pertarungan taktik seru di hutan pinus dilanjutkan arung jeram deras yang menantang.",
-    imageUrl: "/images/gallery4.jpeg",
+    imageUrl: "/images/gallery4.webp",
     isPopular: true,
     accentBadge: "Paket Favorit",
     includes: [
@@ -69,7 +69,7 @@ export const PACKAGES_DATA: PackageItem[] = [
     priceFormatted: "Rp 230.000",
     activities: "Rafting + Flying Fox + Makan",
     tagline: "Meluncur di atas danau Situ Cileunca yang menakjubkan, lalu taklukkan jeram sungai.",
-    imageUrl: "/images/hero3.jpeg",
+    imageUrl: "/images/hero3.webp",
     includes: [
       "Rafting Sungai Palayangan (4,5 km)",
       "Wahana Flying Fox Lintas Danau",
@@ -91,7 +91,7 @@ export const PACKAGES_DATA: PackageItem[] = [
     priceFormatted: "Rp 250.000",
     activities: "Rafting + Fun Games + Makan",
     tagline: "Ice breaking seru dan games kekompakan untuk membakar semangat seluruh peserta.",
-    imageUrl: "/images/gallery3.jpg",
+    imageUrl: "/images/gallery3.webp",
     includes: [
       "Rafting Sungai Palayangan (4,5 km)",
       "Program & Peralatan Fun Games Lengkap",
@@ -113,7 +113,7 @@ export const PACKAGES_DATA: PackageItem[] = [
     priceFormatted: "Rp 285.000",
     activities: "Rafting + Team Building + Makan",
     tagline: "Modul kepemimpinan, sinergi, dan peningkatan rasa percaya untuk perusahaan & instansi.",
-    imageUrl: "/images/gallery2.jpg",
+    imageUrl: "/images/gallery2.webp",
     isPopular: true,
     accentBadge: "Pilihan Corporate",
     includes: [
@@ -137,7 +137,7 @@ export const PACKAGES_DATA: PackageItem[] = [
     priceFormatted: "Rp 325.000",
     activities: "Rafting + ATV Tandem + Makan",
     tagline: "Kombinasi petualangan terbaik: rute offroad kebun teh berlumpur dan derasnya arung jeram.",
-    imageUrl: "/images/gallery1.jpeg",
+    imageUrl: "/images/gallery1.webp",
     isPremium: true,
     accentBadge: "Pilihan Petualangan Premium",
     includes: [
@@ -228,7 +228,7 @@ export const GALLERY_DATA: GalleryItem[] = [
     category: "adventure",
     categoryLabel: "Offroad",
     location: "Kebun Teh Malabar",
-    imageUrl: "/images/gallery1.jpeg"
+    imageUrl: "/images/gallery1.webp"
   },
   {
     id: "gal-2",
@@ -236,7 +236,7 @@ export const GALLERY_DATA: GalleryItem[] = [
     category: "teambuilding",
     categoryLabel: "Team Building",
     location: "Rahong Outdoor Camp",
-    imageUrl: "/images/gallery2.jpg"
+    imageUrl: "/images/gallery2.webp"
   },
   {
     id: "gal-3",
@@ -244,7 +244,7 @@ export const GALLERY_DATA: GalleryItem[] = [
     category: "adventure",
     categoryLabel: "Flying Fox",
     location: "Danau Situ Cileunca",
-    imageUrl: "/images/hero3.jpeg"
+    imageUrl: "/images/hero3.webp"
   },
   {
     id: "gal-4",
@@ -252,7 +252,7 @@ export const GALLERY_DATA: GalleryItem[] = [
     category: "adventure",
     categoryLabel: "Paintball",
     location: "Hutan Pinus Rahong",
-    imageUrl: "/images/gallery4.jpeg"
+    imageUrl: "/images/gallery4.webp"
   },
   {
     id: "gal-5",
@@ -260,7 +260,7 @@ export const GALLERY_DATA: GalleryItem[] = [
     category: "rafting",
     categoryLabel: "Rafting",
     location: "Sungai Palayangan",
-    imageUrl: "/images/gallery5.jpeg"
+    imageUrl: "/images/gallery5.webp"
   },
   {
     id: "gal-6",
@@ -268,7 +268,7 @@ export const GALLERY_DATA: GalleryItem[] = [
     category: "glamping",
     categoryLabel: "Glamping",
     location: "Glamping Pangalengan",
-    imageUrl: "/images/gallery6.jpeg"
+    imageUrl: "/images/gallery6.webp"
   },
   {
     id: "gal-7",
@@ -276,7 +276,7 @@ export const GALLERY_DATA: GalleryItem[] = [
     category: "teambuilding",
     categoryLabel: "Team Building",
     location: "Pangalengan",
-    imageUrl: "/images/gallery7.jpg"
+    imageUrl: "/images/gallery7.webp"
   },
   {
     id: "gal-8",
@@ -284,7 +284,7 @@ export const GALLERY_DATA: GalleryItem[] = [
     category: "nature",
     categoryLabel: "Pesona Alam",
     location: "Hutan Pinus Rahong",
-    imageUrl: "/images/gallery8.jpg"
+    imageUrl: "/images/gallery8.webp"
   },
   {
     id: "gal-9",
@@ -292,7 +292,7 @@ export const GALLERY_DATA: GalleryItem[] = [
     category: "adventure",
     categoryLabel: "Adventure",
     location: "Pangalengan",
-    imageUrl: "/images/gallery9.jpg"
+    imageUrl: "/images/gallery9.webp"
   },
   {
     id: "gal-10",
@@ -300,7 +300,7 @@ export const GALLERY_DATA: GalleryItem[] = [
     category: "rafting",
     categoryLabel: "Rafting",
     location: "Sungai Palayangan",
-    imageUrl: "/images/gallery10.JPG"
+    imageUrl: "/images/gallery10.webp"
   }
 ];
 
@@ -318,7 +318,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: "Founder & Operation Director",
     specialty: "Master Trainer Experiential Learning (AELI) & Manajemen Hospitality Alam Terbuka",
     experience: "15+ Tahun Pengalaman",
-    imageUrl: "/images/team1.jpeg",
+    imageUrl: "/images/team1.webp",
     badge: "Leadership & Safety"
   },
   {
@@ -327,7 +327,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: "Head of Rafting & River Rescue",
     specialty: "Instruktur FAJI & Rescue 3 International, Ahli Jalur Sungai Palayangan",
     experience: "10+ Tahun Pengalaman",
-    imageUrl: "/images/team2.jpeg",
+    imageUrl: "/images/team2.webp",
     badge: "Water Rescue Lead"
   },
   {
@@ -336,7 +336,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: "Event & Hospitality Manager",
     specialty: "Koordinator Acara Corporate Gathering, Manajemen Catering & Glamping",
     experience: "8+ Tahun Pengalaman",
-    imageUrl: "/images/team3.jpeg",
+    imageUrl: "/images/team3.webp",
     badge: "Hospitality Lead"
   },
   {
@@ -345,7 +345,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: "Lead Outbound Facilitator",
     specialty: "Team Dynamics, Capacity Building, Ice Breaking & Leadership Games",
     experience: "9+ Tahun Pengalaman",
-    imageUrl: "/images/team4.jpeg",
+    imageUrl: "/images/team4.webp",
     badge: "Certified Facilitator"
   },
   {
@@ -354,7 +354,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: "Technical Guide & Safety Officer",
     specialty: "High Ropes, Flying Fox Safety, Paintball Marshall & Offroad Pilot",
     experience: "7+ Tahun Pengalaman",
-    imageUrl: "/images/team5.jpeg",
+    imageUrl: "/images/team5.webp",
     badge: "Adventure Marshall"
   },
   {
@@ -363,7 +363,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: "Senior Trip Consultant",
     specialty: "Konsultasi Paket Custom, Perencanaan Itinerary & Reservasi Rombongan",
     experience: "6+ Tahun Pengalaman",
-    imageUrl: "/images/team6.jpeg",
+    imageUrl: "/images/team6.webp",
     badge: "Client Advisory"
   },
   {
@@ -372,7 +372,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: "Field Coordinator",
     specialty: "Logistik Lapangan & Manajemen Basecamp Pangalengan",
     experience: "5+ Tahun Pengalaman",
-    imageUrl: "/images/team7.jpeg",
+    imageUrl: "/images/team7.webp",
   }
 ];
 
@@ -390,7 +390,7 @@ export const ACCOMMODATIONS_DATA: AccommodationItem[] = [
       "Hair dryer",
       "Kolam renang bersama"
     ],
-    imageUrl: "/images/luxury-cabin.jpg"
+    imageUrl: "/images/luxury-cabin.webp"
   },
   {
     id: "acc-2",
@@ -406,7 +406,7 @@ export const ACCOMMODATIONS_DATA: AccommodationItem[] = [
       "Sofa bed",
       "Kolam renang bersama"
     ],
-    imageUrl: "/images/wood-cabin.jpeg"
+    imageUrl: "/images/wood-cabin.webp"
   },
   {
     id: "acc-3",
@@ -417,7 +417,7 @@ export const ACCOMMODATIONS_DATA: AccommodationItem[] = [
       "Port Charging (Listrik)",
       "Kamar mandi dalam (Water heater)"
     ],
-    imageUrl: "/images/cokro-cabin.jpeg"
+    imageUrl: "/images/cokro-cabin.webp"
   },
   {
     id: "acc-4",
@@ -436,7 +436,7 @@ export const ACCOMMODATIONS_DATA: AccommodationItem[] = [
       "Sofa bed",
       "WiFi"
     ],
-    imageUrl: "/images/mezzanine-25.jpg"
+    imageUrl: "/images/mezzanine-25.webp"
   },
   {
     id: "acc-5",
@@ -451,7 +451,7 @@ export const ACCOMMODATIONS_DATA: AccommodationItem[] = [
       "Api unggun private",
       "Welcome drink"
     ],
-    imageUrl: "/images/japan-pines.jpeg"
+    imageUrl: "/images/japan-pines.webp"
   },
   {
     id: "acc-6",
@@ -468,7 +468,7 @@ export const ACCOMMODATIONS_DATA: AccommodationItem[] = [
       "Toiletries",
       "Api unggun private"
     ],
-    imageUrl: "/images/mezzanine-18.jpeg"
+    imageUrl: "/images/mezzanine-18.webp"
   },
   {
     id: "acc-7",
@@ -482,7 +482,7 @@ export const ACCOMMODATIONS_DATA: AccommodationItem[] = [
       "Kamar mandi private",
       "Area Lapangan Luas"
     ],
-    imageUrl: "/images/cabin-tea-three.jpeg"
+    imageUrl: "/images/cabin-tea-three.webp"
   },
   {
     id: "acc-8",
@@ -495,7 +495,7 @@ export const ACCOMMODATIONS_DATA: AccommodationItem[] = [
       "Sofa",
       "Kamar mandi water heater"
     ],
-    imageUrl: "/images/cabin-riverside-two.jpg"
+    imageUrl: "/images/cabin-riverside-two.webp"
   },
   {
     id: "acc-9",
@@ -511,7 +511,7 @@ export const ACCOMMODATIONS_DATA: AccommodationItem[] = [
       "Gazebo & Public area",
       "Extra bed"
     ],
-    imageUrl: "/images/villa-lakeview-family.jpg"
+    imageUrl: "/images/villa-lakeview-family.webp"
   },
   {
     id: "acc-10",
@@ -525,7 +525,7 @@ export const ACCOMMODATIONS_DATA: AccommodationItem[] = [
       "Gazebo",
       "View Situ Cileunca"
     ],
-    imageUrl: "/images/lake-view-villa-on.jpg"
+    imageUrl: "/images/lake-view-villa-on.webp"
   },
   {
     id: "acc-11",
@@ -537,7 +537,7 @@ export const ACCOMMODATIONS_DATA: AccommodationItem[] = [
       "Halaman luas & Akses mudah",
       "Kamar mandi water heater"
     ],
-    imageUrl: "/images/tree-cabin.jpeg"
+    imageUrl: "/images/tree-cabin.webp"
   },
   {
     id: "acc-12",
@@ -547,7 +547,7 @@ export const ACCOMMODATIONS_DATA: AccommodationItem[] = [
       "Kitchen set & Mini bar",
       "Kamar mandi water heater"
     ],
-    imageUrl: "/images/polux-cabin.jpeg"
+    imageUrl: "/images/polux-cabin.webp"
   },
   {
     id: "acc-13",
@@ -559,7 +559,7 @@ export const ACCOMMODATIONS_DATA: AccommodationItem[] = [
       "Terminal Listrik & Penerangan",
       "Sarapan"
     ],
-    imageUrl: "/images/riverside-camp-hills.jpg"
+    imageUrl: "/images/riverside-camp-hills.webp"
   },
   {
     id: "acc-14",
@@ -571,7 +571,7 @@ export const ACCOMMODATIONS_DATA: AccommodationItem[] = [
       "Api Unggun & Peralatan Masak",
       "Tiket Camping & Sarapan"
     ],
-    imageUrl: "/images/luxury-camp-hutan-pinus.jpg"
+    imageUrl: "/images/luxury-camp-hutan-pinus.webp"
   },
   {
     id: "acc-15",
@@ -583,7 +583,7 @@ export const ACCOMMODATIONS_DATA: AccommodationItem[] = [
       "Penerangan & Terminal Listrik",
       "Sarapan"
     ],
-    imageUrl: "/images/riverside-camp-sora.jpg"
+    imageUrl: "/images/riverside-camp-sora.webp"
   },
   {
     id: "acc-16",
@@ -596,7 +596,7 @@ export const ACCOMMODATIONS_DATA: AccommodationItem[] = [
       "Gazebo & Private Dermaga",
       "Sarapan"
     ],
-    imageUrl: "/images/green-glamping-private.jpg"
+    imageUrl: "/images/green-glamping-private.webp"
   },
   {
     id: "acc-17",
@@ -607,7 +607,7 @@ export const ACCOMMODATIONS_DATA: AccommodationItem[] = [
       "Kamar Mandi (Water Heater) Private",
       "Sarapan"
     ],
-    imageUrl: "/images/luxcamp-riverside-camp.jpg"
+    imageUrl: "/images/luxcamp-riverside-camp.webp"
   },
   {
     id: "acc-18",
@@ -619,6 +619,6 @@ export const ACCOMMODATIONS_DATA: AccommodationItem[] = [
       "Shelter Galon",
       "Kamar Mandi (Water Heater)"
     ],
-    imageUrl: "/images/riverside-camp-rahong.jpg"
+    imageUrl: "/images/riverside-camp-rahong.webp"
   }
 ];

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { thumb } from '../lib/img';
+import { gsap } from '../lib/reveal';
+import { ScrollTrigger } from '../lib/reveal';
 import { GALLERY_DATA } from '../data/adventureData';
 import { GalleryItem } from '../types';
 import { Camera, Maximize2, X, MapPin, Sparkles } from 'lucide-react';
@@ -79,7 +80,7 @@ export const Gallery: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div ref={headerRef} className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#209eb6]/10 border border-[#209eb6]/20 text-[#209eb6] text-xs font-bold uppercase tracking-wider mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#209eb6]/10 border border-[#209eb6]/20 text-[#157385] text-xs font-bold uppercase tracking-wider mb-4">
             <Camera className="w-3.5 h-3.5" />
             <span>Dokumentasi Visual Pangalengan</span>
           </div>
@@ -101,7 +102,7 @@ export const Gallery: React.FC = () => {
                 onClick={() => setActiveCategory(cat.id)}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 ${
                   activeCategory === cat.id
-                    ? 'bg-[#209eb6] text-white shadow-md shadow-[#209eb6]/25'
+                    ? 'bg-[#157385] text-white shadow-md shadow-[#209eb6]/25'
                     : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
                 }`}
               >
@@ -129,10 +130,11 @@ export const Gallery: React.FC = () => {
                 }`}
               >
                 <img
-                  src={item.imageUrl}
+                  src={thumb(item.imageUrl)}
                   alt={item.title}
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108 group-hover:brightness-90"
                   loading="lazy"
+ decoding="async"
                 />
 
                 {/* Dark Solid Overlay */}
@@ -167,7 +169,7 @@ export const Gallery: React.FC = () => {
 
         {/* Gallery Footer Note */}
         <div className="mt-12 text-center text-xs text-slate-500 flex items-center justify-center gap-2">
-          <Sparkles className="w-4 h-4 text-[#209eb6]" />
+          <Sparkles className="w-4 h-4 text-[#157385]" />
           <span>Fotografer profesional dan dokumentasi foto/video sudah termasuk di seluruh paket.</span>
         </div>
       </div>
@@ -202,7 +204,7 @@ export const Gallery: React.FC = () => {
                 </span>
                 <h3 className="text-xl font-bold font-display mt-0.5">{selectedPhoto.title}</h3>
                 <p className="text-xs text-slate-400 flex items-center gap-1.5 mt-1">
-                  <MapPin className="w-3.5 h-3.5 text-[#209eb6]" />
+                  <MapPin className="w-3.5 h-3.5 text-[#157385]" />
                   <span>{selectedPhoto.location}</span>
                 </p>
               </div>
@@ -210,7 +212,7 @@ export const Gallery: React.FC = () => {
               <a
                 href="#contact"
                 onClick={() => setSelectedPhoto(null)}
-                className="px-5 py-2.5 rounded-xl bg-[#209eb6] hover:bg-[#19849a] text-white text-xs font-bold transition-all shadow-md shrink-0"
+                className="px-5 py-2.5 rounded-xl bg-[#157385] hover:bg-[#126374] text-white text-xs font-bold transition-all shadow-md shrink-0"
               >
                 Pesan / Tanya Paket Ini
               </a>

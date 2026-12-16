@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+/* Self-hosted variable fonts (Latin subset), preloaded in index.html */
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: optional;
+  src: url("/fonts/outfit-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: optional;
+  src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+}
+
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
@@ -68,3 +84,27 @@
   -webkit-backdrop-filter: blur(16px);
 }
 
+
+/* Lightweight list icons: one element instead of an inline SVG tree (keeps the DOM small). */
+.icon-check,
+.icon-check-circle {
+  display: inline-block;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+.icon-check {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+.icon-check-circle {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+}
+
+/* Skip layout/paint of below-the-fold sections until they approach the viewport. */
+main > section:not(#home),
+footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}

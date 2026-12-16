@@ -1,16 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { gsap } from 'gsap';
+import { gsap } from '../lib/reveal';
 import { MapPin, ArrowDown, Sparkles, Shield, Users } from 'lucide-react';
 
-const heroImages = [
-  '/images/hero2.jpeg',
-  '/images/hero3.jpeg',
-];
+const heroImages = ['/images/hero2', '/images/hero3'];
 
 export const Hero: React.FC = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const heroRef = useRef<HTMLDivElement>(null);
-  const headlineRef = useRef<HTMLHeadingElement>(null);
+  const headlineRef = useRef<HTMLParagraphElement>(null);
   const subtextRef = useRef<HTMLParagraphElement>(null);
   const badgeRef = useRef<HTMLDivElement>(null);
   const ctaContainerRef = useRef<HTMLDivElement>(null);
@@ -29,43 +26,12 @@ export const Hero: React.FC = () => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-      // Image subtle scale entrance
-      tl.fromTo(
-        imageBgRef.current,
-        { scale: 1.1, filter: 'brightness(0.6)' },
-        { scale: 1.0, filter: 'brightness(0.85)', duration: 1.2, ease: 'power2.out' }
-      );
-
-      // Location badge entrance
-      tl.fromTo(
-        badgeRef.current,
-        { y: -20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.5 },
-        '-=1.0'
-      );
-
-      // Headline entrance
-      tl.fromTo(
-        headlineRef.current,
-        { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.6 },
-        '-=0.8'
-      );
-
-      // Subtext entrance
-      tl.fromTo(
-        subtextRef.current,
-        { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.5 },
-        '-=0.5'
-      );
-
       // CTA Buttons entrance
       tl.fromTo(
         ctaContainerRef.current?.children ? Array.from(ctaContainerRef.current.children) : [],
         { y: 20, opacity: 0 },
         { y: 0, opacity: 1, stagger: 0.1, duration: 0.5 },
-        '-=0.4'
+        0.1
       );
 
       // Floating feature tags
@@ -111,14 +77,21 @@ export const Hero: React.FC = () => {
         className="absolute inset-0 w-full h-full"
       >
         {heroImages.map((img, index) => (
-          <div
+          <img
             key={img}
-            className={`absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat transition-opacity duration-1000 ${
+            src={`${img}-800.webp`}
+            srcSet={`${img}-800.webp 800w, ${img}.webp 1600w`}
+            sizes="100vw"
+            alt={index === 0 ? 'Suasana glamping dan outbound di Pangalengan, Bandung' : ''}
+            aria-hidden={index === 0 ? undefined : true}
+            width={1600}
+            height={1067}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            fetchPriority={index === 0 ? 'high' : 'low'}
+            decoding="async"
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
               index === currentImageIndex ? 'opacity-100' : 'opacity-0'
             }`}
-            style={{
-              backgroundImage: `url('${img}')`,
-            }}
           />
         ))}
         {/* Clean solid overlay allowing background image to show clearly */}
@@ -134,11 +107,11 @@ export const Hero: React.FC = () => {
           id="hero-location-badge"
         >
           <MapPin className="w-3.5 h-3.5 text-[#52bfd4]" />
-          <span className="tracking-wide">Pangalengan, Bandung</span>
+          <h1 className="tracking-wide font-medium">Glamping Pangalengan, Bandung</h1>
         </div>
 
         {/* Main Headline */}
-        <h1
+        <p
           ref={headlineRef}
           className="text-4xl sm:text-6xl md:text-7xl font-extrabold text-white font-display tracking-tight leading-[1.08] max-w-4xl drop-shadow-md mb-6"
           id="hero-main-headline"
@@ -147,7 +120,7 @@ export const Hero: React.FC = () => {
           <span className="text-[#52bfd4]">
             PERERAT KEBERSAMAAN.
           </span>
-        </h1>
+        </p>
 
         {/* Supporting Text */}
         <p
@@ -155,8 +128,8 @@ export const Hero: React.FC = () => {
           className="text-base sm:text-xl text-slate-200 font-normal max-w-2xl leading-relaxed mb-9 drop-shadow-sm"
           id="hero-subtext"
         >
-          Pengalaman petualangan alam, outbound, rafting, dan team building yang dirancang untuk
-          memperkuat solidaritas di tengah keindahan alam Pangalengan.
+          Glamping tepi sungai, cabin hutan pinus, outbound, rafting, dan team building yang dirancang untuk
+          memperkuat kebersamaan di tengah keindahan alam Pangalengan.
         </p>
 
         {/* Action CTAs */}
@@ -168,7 +141,7 @@ export const Hero: React.FC = () => {
           <a
             href="#packages"
             onClick={(e) => scrollToSection(e, '#packages')}
-            className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#209eb6] hover:bg-[#19849a] text-white font-bold text-base shadow-brand transition-all duration-300 hover:scale-105 hover:shadow-xl flex items-center justify-center gap-2 group"
+            className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#157385] hover:bg-[#126374] text-white font-bold text-base shadow-brand transition-all duration-300 hover:scale-105 hover:shadow-xl flex items-center justify-center gap-2 group"
             id="hero-explore-packages-cta"
           >
             <span>Lihat Pilihan Paket</span>
@@ -244,7 +217,7 @@ export const Hero: React.FC = () => {
       >
         <span className="text-[10px] uppercase font-semibold tracking-widest text-slate-300">Gulir</span>
         <div className="w-5 h-8 rounded-full border-2 border-white/40 flex items-start justify-center p-1">
-          <div className="w-1 h-2 bg-[#209eb6] rounded-full animate-bounce" />
+          <div className="w-1 h-2 bg-[#157385] rounded-full animate-bounce" />
         </div>
       </a>
     </section>

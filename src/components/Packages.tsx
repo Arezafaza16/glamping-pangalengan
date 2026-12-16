@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { thumb } from '../lib/img';
+import { gsap } from '../lib/reveal';
+import { ScrollTrigger } from '../lib/reveal';
 import { PACKAGES_DATA, COMPANY_INFO } from '../data/adventureData';
 import { PackageItem } from '../types';
-import { Check, ArrowRight, Sparkles, MessageSquare, ShieldCheck, Flame, Star } from 'lucide-react';
+import { ArrowRight, Sparkles, MessageSquare, ShieldCheck, Flame, Star } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -84,7 +85,7 @@ export const Packages: React.FC<PackagesProps> = ({ onSelectPackage }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div ref={headerRef} className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#209eb6]/10 border border-[#209eb6]/20 text-[#209eb6] text-xs font-bold uppercase tracking-wider mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#209eb6]/10 border border-[#209eb6]/20 text-[#157385] text-xs font-bold uppercase tracking-wider mb-4">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Paket Wisata & Outbound Pangalengan</span>
           </div>
@@ -114,7 +115,7 @@ export const Packages: React.FC<PackagesProps> = ({ onSelectPackage }) => {
               onClick={() => setFilterCategory('popular')}
               className={`px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
                 filterCategory === 'popular'
-                  ? 'bg-[#209eb6] text-white shadow-sm'
+                  ? 'bg-[#157385] text-white shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -153,12 +154,12 @@ export const Packages: React.FC<PackagesProps> = ({ onSelectPackage }) => {
               >
                 {/* Top Badge for Highlighted Cards */}
                 {isPremiumHighlight ? (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 rounded-full bg-[#209eb6] text-white font-extrabold text-xs tracking-wider uppercase shadow-md flex items-center gap-1.5">
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 rounded-full bg-[#157385] text-white font-extrabold text-xs tracking-wider uppercase shadow-md flex items-center gap-1.5">
                     <Star className="w-3.5 h-3.5 fill-current" />
                     <span>Pilihan Utama • Holiday Explore A</span>
                   </div>
                 ) : pkg.isPopular ? (
-                  <div className="absolute -top-3.5 right-6 z-20 px-3.5 py-1 rounded-full bg-[#effafc] border border-[#209eb6]/40 text-[#209eb6] font-bold text-xs flex items-center gap-1 shadow-sm">
+                  <div className="absolute -top-3.5 right-6 z-20 px-3.5 py-1 rounded-full bg-[#effafc] border border-[#209eb6]/40 text-[#157385] font-bold text-xs flex items-center gap-1 shadow-sm">
                     <Flame className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
                     <span>{pkg.accentBadge}</span>
                   </div>
@@ -167,10 +168,11 @@ export const Packages: React.FC<PackagesProps> = ({ onSelectPackage }) => {
                 {/* Package Image */}
                 <div className="h-48 sm:h-52 w-full rounded-t-3xl overflow-hidden relative shrink-0">
                   <img
-                    src={pkg.imageUrl}
+                    src={thumb(pkg.imageUrl)}
                     alt={pkg.name}
                     className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                     loading="lazy"
+ decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent opacity-60" />
                 </div>
@@ -181,7 +183,7 @@ export const Packages: React.FC<PackagesProps> = ({ onSelectPackage }) => {
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <span
                       className={`text-xs font-bold uppercase tracking-widest ${
-                        isPremiumHighlight ? 'text-[#52bfd4]' : 'text-[#209eb6]'
+                        isPremiumHighlight ? 'text-[#52bfd4]' : 'text-[#157385]'
                       }`}
                     >
                       {pkg.code}
@@ -259,11 +261,11 @@ export const Packages: React.FC<PackagesProps> = ({ onSelectPackage }) => {
                           <div
                             className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
                               isPremiumHighlight
-                                ? 'bg-[#209eb6] text-white'
-                                : 'bg-[#effafc] text-[#209eb6]'
+                                ? 'bg-[#157385] text-white'
+                                : 'bg-[#effafc] text-[#157385]'
                             }`}
                           >
-                            <Check className="w-3 h-3 stroke-[3]" />
+                            <span className="icon-check w-3 h-3" aria-hidden="true" />
                           </div>
                           <span
                             className={
@@ -291,8 +293,8 @@ export const Packages: React.FC<PackagesProps> = ({ onSelectPackage }) => {
                       onClick={() => handleBookPackage(pkg)}
                       className={`w-full py-3.5 px-4 rounded-xl font-bold text-sm shadow-md transition-all duration-200 flex items-center justify-center gap-2 group ${
                         isPremiumHighlight
-                          ? 'bg-[#209eb6] hover:bg-[#19849a] text-white shadow-brand hover:scale-[1.02]'
-                          : 'bg-[#209eb6] hover:bg-[#19849a] text-white hover:scale-[1.02]'
+                          ? 'bg-[#157385] hover:bg-[#126374] text-white shadow-brand hover:scale-[1.02]'
+                          : 'bg-[#157385] hover:bg-[#126374] text-white hover:scale-[1.02]'
                       }`}
                     >
                       <span>Pilih & Pesan Paket Ini</span>
@@ -307,7 +309,7 @@ export const Packages: React.FC<PackagesProps> = ({ onSelectPackage }) => {
                           : 'text-slate-600 hover:text-slate-900 bg-white hover:bg-slate-100 border border-slate-200'
                       }`}
                     >
-                      <MessageSquare className="w-3.5 h-3.5 text-[#209eb6]" />
+                      <MessageSquare className="w-3.5 h-3.5 text-[#157385]" />
                       <span>Tanya Cepat via WhatsApp</span>
                     </button>
                   </div>
@@ -320,7 +322,7 @@ export const Packages: React.FC<PackagesProps> = ({ onSelectPackage }) => {
         {/* Value Assurance Note */}
         <div className="mt-14 p-6 rounded-2xl bg-[#effafc] border border-[#209eb6]/20 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-xl bg-[#209eb6] text-white flex items-center justify-center shrink-0 shadow-md">
+            <div className="w-12 h-12 rounded-xl bg-[#157385] text-white flex items-center justify-center shrink-0 shadow-md">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>

@@ -36,7 +36,9 @@ export const Footer: React.FC = () => {
           <div className="lg:col-span-5 flex flex-col gap-4">
             <div className="flex items-center gap-3">
               <img 
-                src="/images/icon.png" 
+                src="/images/icon.webp"
+                width={40}
+                height={40}
                 alt="Glamping Pangalengan Logo" 
                 className="w-10 h-10 rounded-xl shadow-md object-cover" 
               />
@@ -56,7 +58,7 @@ export const Footer: React.FC = () => {
 
             <div className="flex items-center gap-3 mt-2 text-xs text-slate-400">
               <span className="flex items-center gap-1">
-                <ShieldCheck className="w-4 h-4 text-[#209eb6]" />
+                <ShieldCheck className="w-4 h-4 text-[#157385]" />
                 Event Organizer Resmi & Berbadan Hukum
               </span>
               <span>•</span>
@@ -91,12 +93,12 @@ export const Footer: React.FC = () => {
             </h4>
 
             <div className="flex items-start gap-2.5 text-xs text-slate-400">
-              <MapPin className="w-4 h-4 text-[#209eb6] shrink-0 mt-0.5" />
+              <MapPin className="w-4 h-4 text-[#157385] shrink-0 mt-0.5" />
               <span>{COMPANY_INFO.address}</span>
             </div>
 
             <div className="flex items-center gap-2.5 text-xs text-slate-400">
-              <Phone className="w-4 h-4 text-[#209eb6] shrink-0" />
+              <Phone className="w-4 h-4 text-[#157385] shrink-0" />
               <a
                 href={`https://wa.me/${COMPANY_INFO.phoneClean}`}
                 className="hover:text-white transition-colors font-bold text-slate-200"
@@ -106,7 +108,7 @@ export const Footer: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-2.5 text-xs text-slate-400">
-              <Mail className="w-4 h-4 text-[#209eb6] shrink-0" />
+              <Mail className="w-4 h-4 text-[#157385] shrink-0" />
               <a
                 href={`mailto:${COMPANY_INFO.email}`}
                 className="hover:text-white transition-colors"
@@ -154,7 +156,7 @@ export const Footer: React.FC = () => {
             </a>
             <button
               onClick={scrollToTop}
-              className="p-2 rounded-lg bg-white/10 hover:bg-[#209eb6] text-white transition-colors ml-2"
+              className="p-2 rounded-lg bg-white/10 hover:bg-[#157385] text-white transition-colors ml-2"
               aria-label="Kembali ke atas"
             >
               <ArrowUp className="w-4 h-4" />

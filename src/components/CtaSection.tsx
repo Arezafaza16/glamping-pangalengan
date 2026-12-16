@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { gsap } from '../lib/reveal';
+import { ScrollTrigger } from '../lib/reveal';
 import { ArrowRight, MessageSquare, PhoneCall } from 'lucide-react';
 import { COMPANY_INFO } from '../data/adventureData';
 
@@ -46,12 +46,16 @@ export const CtaSection: React.FC = () => {
       className="relative py-28 overflow-hidden bg-slate-900 flex items-center justify-center text-center text-white"
     >
       {/* High-res background image with clean solid overlay */}
-      <div
-        className="absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat transition-transform duration-1000 scale-105"
-        style={{
-          backgroundImage: `url('/images/hero2.jpeg')`,
-        }}
-      >
+      <div className="absolute inset-0 w-full h-full scale-105">
+        <img
+          src="/images/hero2-800.webp"
+          srcSet="/images/hero2-800.webp 800w, /images/hero2.webp 1600w"
+          sizes="100vw"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover"
+        />
         <div className="absolute inset-0 bg-slate-950/80" />
       </div>
 
@@ -82,7 +86,7 @@ export const CtaSection: React.FC = () => {
           <a
             href="#contact"
             onClick={scrollToContact}
-            className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#209eb6] hover:bg-[#19849a] text-white font-bold text-base shadow-brand transition-all duration-300 hover:scale-105 hover:shadow-xl flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#157385] hover:bg-[#126374] text-white font-bold text-base shadow-brand transition-all duration-300 hover:scale-105 hover:shadow-xl flex items-center justify-center gap-2"
           >
             <span>Rencanakan Acara Anda</span>
             <ArrowRight className="w-4 h-4" />

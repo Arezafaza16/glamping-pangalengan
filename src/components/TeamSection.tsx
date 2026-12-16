@@ -1,8 +1,8 @@
 import React, { useRef, useEffect } from 'react';
 import { TEAM_MEMBERS, COMPANY_INFO } from '../data/adventureData';
 import { Award, ShieldCheck, PhoneCall, Users, CheckCircle2 } from 'lucide-react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { gsap } from '../lib/reveal';
+import { ScrollTrigger } from '../lib/reveal';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -61,7 +61,7 @@ export const TeamSection: React.FC = () => {
         {/* Section Header */}
         <div ref={headerRef} className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#209eb6]/10 border border-[#209eb6]/20 text-[#126374] text-xs font-bold uppercase tracking-wider mb-4">
-            <Users className="w-4 h-4 text-[#209eb6]" />
+            <Users className="w-4 h-4 text-[#157385]" />
             <span>Fasilitator & Instruktur Resmi</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-display text-slate-900 tracking-tight mb-4">
@@ -87,7 +87,10 @@ export const TeamSection: React.FC = () => {
                 src={member.imageUrl}
                 alt={member.name}
                 className="w-full h-auto object-contain transition-transform duration-700 group-hover:scale-[1.02]"
+                width={591}
+                height={1004}
                 loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
               />
             </div>
@@ -97,13 +100,13 @@ export const TeamSection: React.FC = () => {
         {/* Bottom Trust Banner */}
         <div className="mt-14 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-[#209eb6] text-white flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-[#157385] text-white flex items-center justify-center shrink-0">
               <Award className="w-6 h-6" />
             </div>
             <div>
-              <h4 className="text-base font-bold text-slate-900">
+              <h3 className="text-base font-bold text-slate-900">
                 Pemandu & Fasilitator Siap Dampingi Rombongan Anda
-              </h4>
+              </h3>
               <p className="text-xs sm:text-sm text-slate-500">
                 Didukung standar Pertolongan Pertama (P3K), River Guide FAJI, dan Experiential Learning AELI.
               </p>
@@ -113,7 +116,7 @@ export const TeamSection: React.FC = () => {
             href={`https://wa.me/${COMPANY_INFO.phoneClean}?text=Halo%20GLAMPING%20PANGALENGAN,%20saya%20ingin%20jadwalkan%20fasilitator%20untuk%20event%20outbound.`}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#209eb6] hover:bg-[#19849a] text-white text-xs sm:text-sm font-bold shadow-md transition-all whitespace-nowrap text-center"
+            className="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#157385] hover:bg-[#126374] text-white text-xs sm:text-sm font-bold shadow-md transition-all whitespace-nowrap text-center"
           >
             Jadwalkan Tim Fasilitator
           </a>

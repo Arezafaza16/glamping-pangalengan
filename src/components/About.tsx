@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { gsap } from '../lib/reveal';
+import { ScrollTrigger } from '../lib/reveal';
 import { VALUES_DATA, STATS_DATA } from '../data/adventureData';
 import { ShieldCheck, Award, Sparkles, CheckCircle2, ArrowRight } from 'lucide-react';
 
@@ -72,13 +72,13 @@ export const About: React.FC = () => {
   const getIcon = (name: string) => {
     switch (name) {
       case 'ShieldCheck':
-        return <ShieldCheck className="w-5 h-5 text-[#209eb6]" />;
+        return <ShieldCheck className="w-5 h-5 text-[#157385]" />;
       case 'Award':
-        return <Award className="w-5 h-5 text-[#209eb6]" />;
+        return <Award className="w-5 h-5 text-[#157385]" />;
       case 'Sparkles':
-        return <Sparkles className="w-5 h-5 text-[#209eb6]" />;
+        return <Sparkles className="w-5 h-5 text-[#157385]" />;
       default:
-        return <CheckCircle2 className="w-5 h-5 text-[#209eb6]" />;
+        return <CheckCircle2 className="w-5 h-5 text-[#157385]" />;
     }
   };
 
@@ -91,8 +91,8 @@ export const About: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header Tag */}
         <div className="flex items-center gap-2 mb-3">
-          <span className="w-8 h-0.5 bg-[#209eb6]" />
-          <span className="text-[#209eb6] text-xs sm:text-sm font-bold tracking-wider uppercase font-sans">
+          <span className="w-8 h-0.5 bg-[#157385]" />
+          <span className="text-[#157385] text-xs sm:text-sm font-bold tracking-wider uppercase font-sans">
             Tentang PT CASWIKA PUTRI MANDIRI
           </span>
         </div>
@@ -103,10 +103,11 @@ export const About: React.FC = () => {
           <div ref={leftColRef} className="lg:col-span-5 relative">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
               <img
-                src="/images/gallery2.jpg"
+                src="/images/gallery2-800.webp"
                 alt="PT Caswika Putri Mandiri Outbound Team Building di Pangalengan"
                 className="w-full h-[460px] sm:h-[520px] object-cover hover:scale-105 transition-transform duration-700"
                 loading="lazy"
+ decoding="async"
               />
               <div className="absolute inset-0 bg-black/40" />
 
@@ -117,7 +118,7 @@ export const About: React.FC = () => {
                     <div className="text-xs text-slate-500 font-medium">Kantor & Basecamp Utama</div>
                     <div className="text-sm font-bold text-slate-900">Hutan Pinus Rahong, Pangalengan</div>
                   </div>
-                  <span className="px-2.5 py-1 bg-[#209eb6] text-white text-[11px] font-bold rounded-lg">
+                  <span className="px-2.5 py-1 bg-[#157385] text-white text-[11px] font-bold rounded-lg">
                     Est. 2016
                   </span>
                 </div>
@@ -143,7 +144,7 @@ export const About: React.FC = () => {
               <p>
                 <strong className="text-slate-900 font-semibold">PT CASWIKA PUTRI MANDIRI</strong> adalah
                 perusahaan yang bergerak di bidang jasa perjalanan wisata dan event organizer. Berdiri sejak tahun{' '}
-                <strong className="text-[#209eb6] font-semibold">2016</strong>, kami berkomitmen untuk
+                <strong className="text-[#157385] font-semibold">2016</strong>, kami berkomitmen untuk
                 menghadirkan pengalaman berkualitas dan pelayanan terbaik bagi setiap pelanggan.
               </p>
               <p>
@@ -163,10 +164,10 @@ export const About: React.FC = () => {
                   key={val.id}
                   className="p-5 rounded-2xl bg-slate-50 hover:bg-[#effafc] border border-slate-200/80 hover:border-[#209eb6]/40 transition-all duration-300 group"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-white shadow-sm border border-slate-100 flex items-center justify-center mb-3 group-hover:scale-110 group-hover:bg-[#209eb6] group-hover:text-white transition-all">
+                  <div className="w-10 h-10 rounded-xl bg-white shadow-sm border border-slate-100 flex items-center justify-center mb-3 group-hover:scale-110 group-hover:bg-[#157385] group-hover:text-white transition-all">
                     {getIcon(val.iconName)}
                   </div>
-                  <h3 className="font-bold text-slate-900 text-base mb-1.5 font-display group-hover:text-[#209eb6] transition-colors">
+                  <h3 className="font-bold text-slate-900 text-base mb-1.5 font-display group-hover:text-[#157385] transition-colors">
                     {val.title}
                   </h3>
                   <p className="text-xs text-slate-600 leading-relaxed">{val.description}</p>
@@ -178,7 +179,7 @@ export const About: React.FC = () => {
             <div className="flex flex-wrap items-center gap-4">
               <a
                 href="#packages"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#209eb6] hover:bg-[#19849a] text-white font-semibold text-sm shadow-md transition-all duration-200 hover:shadow-lg"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#157385] hover:bg-[#126374] text-white font-semibold text-sm shadow-md transition-all duration-200 hover:shadow-lg"
               >
                 <span>Lihat Semua Paket Petualangan</span>
                 <ArrowRight className="w-4 h-4" />
@@ -197,7 +198,7 @@ export const About: React.FC = () => {
         <div className="mt-16 pt-12 border-t border-slate-100 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           {STATS_DATA.map((stat, idx) => (
             <div key={idx} className="p-4 rounded-2xl bg-slate-50/70 border border-slate-100">
-              <div className="text-3xl sm:text-4xl font-extrabold text-[#209eb6] font-display mb-1">
+              <div className="text-3xl sm:text-4xl font-extrabold text-[#157385] font-display mb-1">
                 {stat.value}
               </div>
               <div className="text-sm font-bold text-slate-800">{stat.label}</div>

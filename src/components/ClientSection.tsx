@@ -7,7 +7,7 @@ export const ClientSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
         {/* Section Header */}
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold uppercase tracking-wider mb-6">
-          <Building2 className="w-4 h-4 text-[#209eb6]" />
+          <Building2 className="w-4 h-4 text-[#157385]" />
           <span>Kepercayaan Perusahaan</span>
         </div>
         
@@ -22,10 +22,13 @@ export const ClientSection: React.FC = () => {
         {/* Client Logos Image */}
         <div className="w-full max-w-5xl mx-auto px-4 sm:px-0">
           <img 
-            src="/images/client.png" 
-            alt="Daftar Client Glamping Pangalengan" 
+            src="/images/client.webp" 
+            alt="Daftar Client Glamping Pangalengan"
+            width={1185}
+            height={563}
             className="w-full h-auto object-contain mx-auto opacity-90 hover:opacity-100 transition-opacity duration-300"
             loading="lazy"
+ decoding="async"
           />
         </div>
       </div>

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { Suspense, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
@@ -20,6 +20,8 @@ import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { PackageItem } from './types';
 
+// Each <Suspense> boundary is hydrated as its own small unit, so React can yield to
+// the browser between sections instead of hydrating the whole page in one long task.
 export default function App() {
   const [selectedPackage, setSelectedPackage] = useState<PackageItem | null>(null);
 
@@ -30,48 +32,48 @@ export default function App() {
   return (
     <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-[#209eb6]/20 selection:text-[#126374]">
       {/* Sticky Navigation */}
-      <Navbar />
+      <Suspense fallback={null}><Navbar /></Suspense>
 
       <main>
         {/* 1. Hero Section */}
         <Hero />
 
         {/* 2. About Us Section */}
-        <About />
+        <Suspense fallback={null}><About /></Suspense>
 
         {/* 3. Experience / Why Choose Us */}
-        <Features />
+        <Suspense fallback={null}><Features /></Suspense>
 
         {/* 4. Packages Section */}
-        <Packages onSelectPackage={handleSelectPackage} />
+        <Suspense fallback={null}><Packages onSelectPackage={handleSelectPackage} /></Suspense>
 
         {/* 5. Accommodations Section */}
-        <Accommodations />
+        <Suspense fallback={null}><Accommodations /></Suspense>
 
         {/* 6. Adventure Gallery */}
-        <Gallery />
+        <Suspense fallback={null}><Gallery /></Suspense>
 
         {/* 6. Vision & Mission */}
-        <VisionMission />
+        <Suspense fallback={null}><VisionMission /></Suspense>
 
         {/* 7. Team Members */}
-        <TeamSection />
+        <Suspense fallback={null}><TeamSection /></Suspense>
 
         {/* 8. Clients Section */}
-        <ClientSection />
+        <Suspense fallback={null}><ClientSection /></Suspense>
 
         {/* 8. Call-to-Action Section */}
-        <CtaSection />
+        <Suspense fallback={null}><CtaSection /></Suspense>
 
         {/* 8. Contact & Inquiry Section */}
-        <ContactSection selectedPackage={selectedPackage} />
+        <Suspense fallback={null}><ContactSection selectedPackage={selectedPackage} /></Suspense>
       </main>
 
       {/* Footer */}
-      <Footer />
+      <Suspense fallback={null}><Footer /></Suspense>
 
       {/* Persistent WhatsApp Floating Button */}
-      <FloatingWhatsApp />
+      <Suspense fallback={null}><FloatingWhatsApp /></Suspense>
     </div>
   );
 }

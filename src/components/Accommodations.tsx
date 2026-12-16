@@ -1,8 +1,8 @@
 import React, { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { gsap } from '../lib/reveal';
+import { ScrollTrigger } from '../lib/reveal';
 import { ACCOMMODATIONS_DATA } from '../data/adventureData';
-import { Home, Users, CheckCircle2 } from 'lucide-react';
+import { Home, Users } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -57,13 +57,13 @@ export const Accommodations: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div ref={headerRef} className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#209eb6]/10 border border-[#209eb6]/20 text-[#209eb6] text-xs font-bold uppercase tracking-wider mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#209eb6]/10 border border-[#209eb6]/20 text-[#157385] text-xs font-bold uppercase tracking-wider mb-4">
             <Home className="w-3.5 h-3.5" />
             <span>Pilihan Penginapan</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight font-display mb-4">
-            Penginapan & Glamping
+            Glamping & Penginapan di Pangalengan
           </h2>
 
           <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
@@ -85,9 +85,10 @@ export const Accommodations: React.FC = () => {
               <div className="relative h-56 sm:h-64 overflow-hidden">
                 <img
                   src={acc.imageUrl}
-                  alt={acc.name}
+                  alt={`${acc.name}, glamping Pangalengan`}
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   loading="lazy"
+ decoding="async"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent opacity-80" />
                 
@@ -102,7 +103,7 @@ export const Accommodations: React.FC = () => {
               {/* Content Body */}
               <div className="p-6 flex-1 flex flex-col">
                 <div className="flex items-start gap-2 mb-4 pb-4 border-b border-slate-100">
-                  <Users className="w-4 h-4 text-[#209eb6] shrink-0 mt-0.5" />
+                  <Users className="w-4 h-4 text-[#157385] shrink-0 mt-0.5" />
                   <div>
                     <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-0.5">Kapasitas</div>
                     <div className="text-sm font-semibold text-slate-800">{acc.capacity}</div>
@@ -114,7 +115,7 @@ export const Accommodations: React.FC = () => {
                   <ul className="space-y-2.5 mb-6">
                     {acc.facilities.map((fac, idx) => (
                       <li key={idx} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-[#209eb6] shrink-0 mt-0.5" />
+                        <span className="icon-check-circle w-4 h-4 text-[#157385] mt-0.5" aria-hidden="true" />
                         <span className="text-sm text-slate-600 leading-snug">{fac}</span>
                       </li>
                     ))}
@@ -125,7 +126,7 @@ export const Accommodations: React.FC = () => {
                 <div className="pt-5 border-t border-slate-100 mt-auto">
                   <a
                     href="#contact"
-                    className="w-full py-3 rounded-xl bg-slate-50 hover:bg-[#209eb6] text-slate-700 hover:text-white font-bold text-sm transition-colors flex items-center justify-center border border-slate-200 hover:border-[#209eb6]"
+                    className="w-full py-3 rounded-xl bg-slate-50 hover:bg-[#157385] text-slate-700 hover:text-white font-bold text-sm transition-colors flex items-center justify-center border border-slate-200 hover:border-[#209eb6]"
                   >
                     Pesan Sekarang
                   </a>

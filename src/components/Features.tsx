@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { gsap } from '../lib/reveal';
+import { ScrollTrigger } from '../lib/reveal';
 import { FEATURES_DATA } from '../data/adventureData';
 import { Users, CheckCircle2, HeartHandshake, Compass, Sparkles } from 'lucide-react';
 
@@ -55,15 +55,15 @@ export const Features: React.FC = () => {
   const getFeatureIcon = (name: string) => {
     switch (name) {
       case 'Users':
-        return <Users className="w-6 h-6 text-[#209eb6]" />;
+        return <Users className="w-6 h-6 text-[#157385]" />;
       case 'CheckCircle2':
-        return <CheckCircle2 className="w-6 h-6 text-[#209eb6]" />;
+        return <CheckCircle2 className="w-6 h-6 text-[#157385]" />;
       case 'HeartHandshake':
-        return <HeartHandshake className="w-6 h-6 text-[#209eb6]" />;
+        return <HeartHandshake className="w-6 h-6 text-[#157385]" />;
       case 'Compass':
-        return <Compass className="w-6 h-6 text-[#209eb6]" />;
+        return <Compass className="w-6 h-6 text-[#157385]" />;
       default:
-        return <Sparkles className="w-6 h-6 text-[#209eb6]" />;
+        return <Sparkles className="w-6 h-6 text-[#157385]" />;
     }
   };
 
@@ -76,7 +76,7 @@ export const Features: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div ref={headerRef} className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#209eb6]/10 border border-[#209eb6]/20 text-[#209eb6] text-xs font-bold uppercase tracking-wider mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#209eb6]/10 border border-[#209eb6]/20 text-[#157385] text-xs font-bold uppercase tracking-wider mb-4">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Keunggulan PT Caswika Putri Mandiri</span>
           </div>
@@ -103,19 +103,19 @@ export const Features: React.FC = () => {
             >
               <div>
                 {/* Feature Icon */}
-                <div className="w-14 h-14 rounded-2xl bg-[#effafc] border border-[#209eb6]/20 flex items-center justify-center mb-6 group-hover:bg-[#209eb6] transition-all duration-300">
+                <div className="w-14 h-14 rounded-2xl bg-[#effafc] border border-[#209eb6]/20 flex items-center justify-center mb-6 group-hover:bg-[#157385] transition-all duration-300">
                   <div className="transition-colors group-hover:text-white">
                     {getFeatureIcon(feat.iconName)}
                   </div>
                 </div>
 
                 {/* Step Marker */}
-                <div className="text-[11px] font-bold text-[#209eb6] tracking-wider uppercase mb-1">
+                <div className="text-[11px] font-bold text-[#157385] tracking-wider uppercase mb-1">
                   Keunggulan 0{index + 1}
                 </div>
 
                 {/* Feature Title */}
-                <h3 className="text-xl font-bold text-slate-900 font-display mb-3 group-hover:text-[#209eb6] transition-colors">
+                <h3 className="text-xl font-bold text-slate-900 font-display mb-3 group-hover:text-[#157385] transition-colors">
                   {feat.title}
                 </h3>
 
@@ -125,7 +125,7 @@ export const Features: React.FC = () => {
                 </p>
               </div>
 
-              <div className="pt-6 mt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-[#209eb6] opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="pt-6 mt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-[#157385] opacity-0 group-hover:opacity-100 transition-opacity">
                 <span>Termasuk dalam setiap paket</span>
                 <span className="ml-1">→</span>
               </div>

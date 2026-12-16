@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { gsap } from '../lib/reveal';
+import { ScrollTrigger } from '../lib/reveal';
 import { MISSIONS_DATA } from '../data/adventureData';
 import { Compass, Lightbulb, Handshake, Leaf, Quote, Sparkles } from 'lucide-react';
 
@@ -55,13 +55,13 @@ export const VisionMission: React.FC = () => {
   const getMissionIcon = (num: string) => {
     switch (num) {
       case '01':
-        return <Lightbulb className="w-5 h-5 text-[#209eb6]" />;
+        return <Lightbulb className="w-5 h-5 text-[#157385]" />;
       case '02':
-        return <Handshake className="w-5 h-5 text-[#209eb6]" />;
+        return <Handshake className="w-5 h-5 text-[#157385]" />;
       case '03':
-        return <Leaf className="w-5 h-5 text-[#209eb6]" />;
+        return <Leaf className="w-5 h-5 text-[#157385]" />;
       default:
-        return <Compass className="w-5 h-5 text-[#209eb6]" />;
+        return <Compass className="w-5 h-5 text-[#157385]" />;
     }
   };
 
@@ -70,7 +70,7 @@ export const VisionMission: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#209eb6]/10 border border-[#209eb6]/20 text-[#209eb6] text-xs font-bold uppercase tracking-wider mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#209eb6]/10 border border-[#209eb6]/20 text-[#157385] text-xs font-bold uppercase tracking-wider mb-4">
             <Compass className="w-3.5 h-3.5" />
             <span>Fondasi & Arah Tujuan Kami</span>
           </div>
@@ -121,16 +121,16 @@ export const VisionMission: React.FC = () => {
                 className="p-7 rounded-2xl bg-slate-50 hover:bg-[#effafc] border border-slate-200/80 hover:border-[#209eb6]/40 shadow-sm hover:shadow-md transition-all duration-300 group flex items-start gap-5"
               >
                 {/* Number Badge */}
-                <div className="w-12 h-12 rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:bg-[#209eb6] group-hover:text-white transition-all duration-300">
+                <div className="w-12 h-12 rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:bg-[#157385] group-hover:text-white transition-all duration-300">
                   {getMissionIcon(mission.number)}
                 </div>
 
                 {/* Content */}
                 <div className="flex-1">
-                  <div className="text-xs font-bold text-[#209eb6] tracking-wider uppercase mb-1">
+                  <div className="text-xs font-bold text-[#157385] tracking-wider uppercase mb-1">
                     Misi {mission.number}
                   </div>
-                  <h4 className="text-lg sm:text-xl font-bold text-slate-900 font-display mb-2 group-hover:text-[#209eb6] transition-colors">
+                  <h4 className="text-lg sm:text-xl font-bold text-slate-900 font-display mb-2 group-hover:text-[#157385] transition-colors">
                     {mission.title}
                   </h4>
                   <p className="text-sm text-slate-600 leading-relaxed">
